@@ -6,12 +6,13 @@ Este relato faz parte do processo avaliativo da disciplina de Sistemas Operacion
 
 Tem como objetivo principal relatar a implementação, na linguagem Clojure, de dois problemas clássicos de concorrência: o **jantar dos filósofos** e o **barbeiro dorminhoco**.
 
-O grupo de trabalho foi formado por [Nome 1], [Nome 2] e [Nome 3].
+O grupo de trabalho foi formado por Geovanna Negreiros, Haama Kethelen e Lucas Nathan.
 
 ## Demonstração
 
-[Inserir aqui o vídeo da execução (por exemplo, `atividade.webm`) ou as capturas de tela dos terminais.]
-[completo.webm](https://github.com/user-attachments/assets/466be58d-a66f-4c7b-b51c-9a2d7c0038ec)
+Vídeo completo com todos os códigos, problemas clássicos de concorrência, em funcionamento usando Docker.
+[todos-os-codigos-rodando.webm](https://github.com/user-attachments/assets/f15a6046-99bb-47da-9e46-192effc21cbf)
+
 
 
 ## Problemas clássicos de concorrência em Clojure
@@ -58,25 +59,22 @@ projeto/
 │   ├── barbeiro_fiel.clj
 │   ├── barbeiro.clj
 │   └── jantar_filosofos.clj
-├── test/
-│   ├── barbeiro_test.clj
-│   └── jantar_filosofos_test.clj
-└── COMENTARIOS.md
+├
+└── relato.md
 ```
 
 - `barbeiro_fiel.clj`: tradução direta do código em Python da atividade;
 - `barbeiro.clj`: versão com uma correção no modelo (explicada nos problemas do barbeiro) e com função `simular!`, que permite testar;
 - `jantar_filosofos.clj`: solução do jantar dos filósofos;
-- `COMENTARIOS.md`: explicação de cada linha do código. Os arquivos `.clj` ficaram sem comentários de propósito.
+- `relato.md`: explicação de cada linha do código. Os arquivos `.clj` ficaram sem comentários de propósito.
 
-O ambiente usado foi Java 21 e Clojure 1.11.1. A execução foi feita com o JAR do Clojure no classpath, assim:
+O ambiente usado foi Java 21 e Clojure 1.11.1. A execução foi feita com o Docker , assim:
 
 ```
-java -Dstdout.encoding=UTF-8 -cp clojure.jar:src clojure.main -m <namespace>
+docker compose build
+docker compose run --rm [nome_do_arquivo.clj]
 ```
-
-O `-m <namespace>` carrega o namespace indicado e chama a função `-main` dele. A opção `-Dstdout.encoding=UTF-8` faz os acentos aparecerem corretamente no terminal.
-
+A chamada das funções foi feita com (-main) ao final de cada código.
 ### Barbeiro dorminhoco
 
 #### Resumo do código
@@ -204,17 +202,6 @@ Simulação encerrada.
 ```
 
 Com 3 cadeiras e 7 clientes, o cliente 6 chegou com a sala cheia (3/3) e foi embora. Os demais foram atendidos.
-
-#### Testes
-
-Os testes ficam em `test/barbeiro_test.clj` e usam `clojure.test`. Eles rodam a versão `barbeiro.clj`, que tem a função `simular!`, e conferem:
-
-- **Conservação:** todo cliente ou foi atendido ou desistiu (atendidos + desistentes = total), e o número de cortes do barbeiro é igual ao de atendidos;
-- **Capacidade:** a sala de espera nunca passa do número de cadeiras e termina vazia;
-- **Sem cadeiras:** com capacidade 0, todos desistem;
-- **Cliente único:** um cliente sozinho é atendido;
-- **Sala lotada:** com 1 cadeira e cortes demorados, há desistências;
-- **Chegadas espaçadas:** com tempo entre as chegadas, todos são atendidos.
 
 #### Problemas na execução
 
