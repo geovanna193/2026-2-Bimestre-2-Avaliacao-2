@@ -11,6 +11,8 @@ O grupo de trabalho foi formado por [Nome 1], [Nome 2] e [Nome 3].
 ## Demonstração
 
 [Inserir aqui o vídeo da execução (por exemplo, `atividade.webm`) ou as capturas de tela dos terminais.]
+[completo.webm](https://github.com/user-attachments/assets/466be58d-a66f-4c7b-b51c-9a2d7c0038ec)
+
 
 ## Problemas clássicos de concorrência em Clojure
 
