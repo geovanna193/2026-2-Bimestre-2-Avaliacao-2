@@ -1,0 +1,16 @@
+services:
+  barbeiro-fiel:
+    build: .
+    command: clojure -M:utf8 -m barbeiro-fiel
+
+  barbeiro:
+    build: .
+    command: clojure -M:utf8 -m barbeiro
+
+  filosofos:
+    build: .
+    command: clojure -M:utf8 -m jantar-filosofos
+
+  testes:
+    build: .
+    command: clojure -M:utf8:test
