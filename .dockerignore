@@ -1,4 +1,7 @@
 .git
+.clj-kondo
+.lsp
 .cpcache
 *.md
-*.zip
+*.tar.gz
+*.sh

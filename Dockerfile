@@ -7,7 +7,6 @@ WORKDIR /usr/src/app
 COPY deps.edn .
 RUN clojure -P
 
-COPY src ./src
-COPY test ./test
+COPY problemas_classicos ./problemas_classicos
 
-CMD ["clojure", "-M:test"]
+CMD ["clojure", "-M:utf8", "problemas_classicos/barbeiro.clj"]
