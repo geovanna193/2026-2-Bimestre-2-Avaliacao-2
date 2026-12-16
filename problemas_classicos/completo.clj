@@ -56,3 +56,4 @@
   (Thread/sleep 2500)
   (println "Simulação encerrada.")
   (shutdown-agents))
+(-main)

@@ -94,3 +94,4 @@
   (let [r (simular! {})]
     (println "Refeições por filósofo:" (:refeicoes r))
     (println "Simulação encerrada.")))
+(-main)
